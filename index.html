@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Avto Detal Katalog</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#e5322d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Detallar">
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--tx:#14161a;--mu:#6b7280;--ac:#e5322d;--ln:#e5e7eb;--sh:0 2px 10px rgba(0,0,0,.07);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1113;--card:#1b1e22;--tx:#f2f3f5;--mu:#9aa1ab;--ln:#2a2e34;--sh:none;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1113;--card:#1b1e22;--tx:#f2f3f5;--mu:#9aa1ab;--ln:#2a2e34;--sh:none;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif}
+body{min-height:100vh}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:12px 16px 8px;display:flex;align-items:center;gap:8px}
+h1{font-size:28px;margin:0;flex:1}
+.sp{flex:1}
+.ib{border:0;background:var(--card);color:var(--tx);width:40px;height:40px;border-radius:12px;font-size:20px;box-shadow:var(--sh)}
+.search{margin:0 16px 8px;width:calc(100% - 32px);padding:11px 14px;border-radius:12px;border:1px solid var(--ln);background:var(--card);color:var(--tx);font-size:16px}
+.hd{margin:8px 16px 0;color:var(--mu);font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:8px 16px 110px}
+.car{background:var(--card);border-radius:16px;overflow:hidden;box-shadow:var(--sh);border:0;padding:0;text-align:left;color:var(--tx)}
+.car img,.ph{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--ln)}
+.ph{display:flex;align-items:center;justify-content:center;font-size:40px}
+.car b{display:block;padding:10px 12px 2px}
+.car small{display:block;padding:0 12px 10px;color:var(--mu)}
+.fab{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));width:64px;height:64px;border-radius:50%;border:0;background:var(--ac);color:#fff;font-size:36px;line-height:1;box-shadow:0 6px 18px rgba(229,50,45,.45)}
+.empty{text-align:center;color:var(--mu);padding:50px 30px}
+.round{width:150px;height:150px;border-radius:50%;object-fit:cover;display:block;margin:6px auto 0;border:4px solid var(--card);box-shadow:0 4px 16px rgba(0,0,0,.18);background:var(--ln)}
+div.round{display:flex;align-items:center;justify-content:center;font-size:56px}
+.ctitle{text-align:center;font-size:24px;font-weight:700;margin:12px 16px 2px;word-break:break-word}
+.csub{text-align:center;color:var(--mu);margin-bottom:10px}
+.fl{display:flex;gap:8px;overflow-x:auto;padding:0 16px 8px}
+.fl .chip{flex:none}
+.list{padding:6px 16px 120px;display:flex;flex-direction:column;gap:10px}
+.row{background:var(--card);border-radius:14px;padding:10px;box-shadow:var(--sh);display:flex;gap:12px;align-items:center;border:0;text-align:left;color:var(--tx);width:100%}
+.row img,.row .th{width:64px;height:64px;border-radius:12px;object-fit:cover;flex:none;background:var(--ln);display:flex;align-items:center;justify-content:center;font-size:26px}
+.row b{display:block;font-size:17px}
+.row small{color:var(--mu);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.row>div{flex:1;min-width:0}
+.bd{flex:none;font-size:12px;padding:3px 9px;border-radius:10px;color:#fff;font-weight:600}
+.s0{background:#1f9d55}.s1{background:#e5322d}.s2{background:#e08a00}
+.pimg{display:block;max-width:calc(100% - 32px);max-height:300px;margin:8px auto;border-radius:18px;box-shadow:var(--sh)}
+.strip{display:flex;gap:8px;overflow-x:auto;padding:0 16px 8px;justify-content:center}
+.strip img{width:56px;height:56px;border-radius:10px;object-fit:cover;opacity:.6;flex:none}
+.strip img.on{opacity:1;outline:2px solid var(--ac)}
+.sec{background:var(--card);border-radius:14px;padding:12px 14px;margin:0 16px 10px;box-shadow:var(--sh)}
+.sec .l{color:var(--mu);font-size:13px;margin-bottom:2px}
+.sec .v{white-space:pre-wrap;word-break:break-word;font-size:17px}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid var(--ln)}
+.kv:last-child{border:0}.kv span{color:var(--mu)}.kv b{text-align:right;font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{border:0;background:var(--bg);color:var(--tx);padding:8px 13px;border-radius:20px;font-size:15px}
+.tag.lk{border:1px solid var(--ac);color:var(--ac)}
+.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;display:flex;align-items:flex-end}
+.sheet{background:var(--card);width:100%;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));max-height:92vh;overflow:auto}
+.sheet h3{margin:0 0 12px}
+.lb{font-size:13px;color:var(--mu);margin:4px 0 6px}
+.in{width:100%;padding:13px;border-radius:12px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);font-size:16px;margin-bottom:10px;font-family:inherit}
+textarea.in{min-height:70px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chip{border:1px solid var(--ln);background:var(--bg);color:var(--tx);padding:8px 12px;border-radius:20px;font-size:14px}
+.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.btn{width:100%;padding:14px;border-radius:14px;border:0;background:var(--ac);color:#fff;font-size:17px;font-weight:600;margin-top:6px}
+.btn.g{background:var(--bg);color:var(--tx)}.btn.d{background:transparent;color:var(--ac)}
+.pick{display:block;width:100%;height:120px;border:2px dashed var(--ln);border-radius:16px;margin-bottom:10px;overflow:hidden;position:relative;background:var(--bg);color:var(--mu)}
+.pick span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.pr{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.pr div{position:relative}.pr img{width:72px;height:72px;border-radius:12px;object-fit:cover;display:block}
+.pr button{position:absolute;top:-6px;right:-6px;width:24px;height:24px;border-radius:50%;border:0;background:var(--ac);color:#fff;font-size:14px;line-height:1}
+.add{display:flex;gap:8px}.add .in{flex:1}
+.add button{border:0;background:var(--ac);color:#fff;border-radius:12px;padding:0 16px;font-size:15px;height:48px}
+.ck{display:flex;gap:10px;align-items:center;margin:4px 0 8px;font-size:15px}.ck input{width:20px;height:20px}
+.msg{color:var(--mu);font-size:14px;margin:6px 0}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),app=$('#app');
+let cars=[],db=null,q='',pq='',cat='',st='',gi=0,DL=null;
+const CATS=['Dvigatel','Tormoz','Osma','Kuzov','Elektr','Salon','Boshqa'],STS=['Bor','Yo‘q','Buyurtma'];
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const money=n=>(+n||0).toLocaleString('ru')+' so‘m';
+const byId=id=>cars.find(x=>x.id===id);
+if(window.claude&&claude.use)claude.use('downloads').then(d=>{DL=d}).catch(()=>{});
+function norm(c){c.parts=c.parts||[];c.parts.forEach(p=>{p.photos=p.photos||(p.photo?[p.photo]:[]);p.g=p.g||p.id;p.art=p.art||'';p.cat=p.cat||'';p.st=p.st||'';p.price=+p.price||0;p.qty=+p.qty||1;p.fits=p.fits||[];p.info=p.info||'';p.note=p.note||''})}
+const open=cb=>{try{const r=indexedDB.open('detalkatalog',1);r.onupgradeneeded=()=>r.result.createObjectStore('cars',{keyPath:'id'});r.onsuccess=()=>{db=r.result;cb()};r.onerror=()=>cb()}catch(e){cb()}};
+const loadAll=cb=>{if(!db)return cb();try{const rq=db.transaction('cars').objectStore('cars').getAll();rq.onsuccess=()=>{cars=rq.result||[];cars.forEach(norm);cars.sort((a,b)=>b.t-a.t);cb()};rq.onerror=cb}catch(e){cb()}};
+const save=c=>{if(db)try{db.transaction('cars','readwrite').objectStore('cars').put(c)}catch(e){}};
+const del=id=>{if(db)try{db.transaction('cars','readwrite').objectStore('cars').delete(id)}catch(e){}};
+const shrink=(f,max)=>new Promise(res=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=im.width*s;cv.height=im.height*s;cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);res(cv.toDataURL('image/jpeg',.75))};im.src=fr.result};fr.readAsDataURL(f)});
+function keepSearch(id,fn){const s=$('#'+id);if(s)s.oninput=()=>{fn(s.value);const p=s.selectionStart;render();const n=$('#'+id);n.focus();n.setSelectionRange(p,p)}}
+let v={n:'home'};
+const render=()=>v.n==='home'?home():v.n==='car'?carV(byId(v.id)):partV(byId(v.id),v.pid,1);
+const thumb=p=>p.photos.length?`<img src="${p.photos[0]}">`:'<div class="th">⚙️</div>';
+const badge=p=>p.st?`<span class="bd s${STS.indexOf(p.st)}">${esc(p.st)}</span>`:'';
+/* HOME */
+function home(){v={n:'home'};const l=q.trim().toLowerCase();
+let h='<header><h1>Mashinalar</h1><button class="ib" id="mn">⋯</button></header>';
+if(cars.length)h+=`<input class="search" id="sr" placeholder="Mashina yoki detal (nom, artikul)…" value="${esc(q)}">`;
+const cl=cars.filter(c=>!l||c.name.toLowerCase().includes(l));
+const seen={},pl=[];
+if(l)cars.forEach(c=>c.parts.forEach(p=>{if([p.name,p.art,p.cat].some(x=>x.toLowerCase().includes(l))){let e=seen[p.g];if(!e){e=seen[p.g]={p,c,names:new Set(p.fits)};pl.push(e)}e.names.add(c.name)}}));
+if(!cars.length)h+='<div class="empty"><div style="font-size:56px">🚗</div><p>Hozircha mashina yo‘q.<br>Pastdagi <b>+</b> tugmasini bosing.</p></div>';
+else{
+if(pl.length){h+='<div class="hd">Detallar</div><div class="list" style="padding-bottom:6px">'+pl.map(e=>`<button class="row" data-c="${e.c.id}" data-p="${e.p.id}">${thumb(e.p)}<div><b>${esc(e.p.name)}</b><small>${e.p.art?esc(e.p.art)+' · ':''}Tushadi: ${esc([...e.names].join(', '))}</small></div>${badge(e.p)}</button>`).join('')+'</div>'}
+if(cl.length){if(l)h+='<div class="hd">Mashinalar</div>';h+='<div class="grid">'+cl.map(c=>`<button class="car" data-id="${c.id}">${c.photo?`<img src="${c.photo}">`:'<div class="ph">🚗</div>'}<b>${esc(c.name)}</b><small>${c.parts.length} ta detal</small></button>`).join('')+'</div>'}
+if(l&&!cl.length&&!pl.length)h+='<div class="empty">Hech narsa topilmadi</div>'}
+h+='<button class="fab" id="add">+</button>';app.innerHTML=h;
+app.querySelectorAll('.car').forEach(b=>b.onclick=()=>{pq=cat=st='';carV(byId(b.dataset.id))});
+app.querySelectorAll('.row').forEach(b=>b.onclick=()=>partV(byId(b.dataset.c),b.dataset.p));
+$('#add').onclick=()=>carSheet();$('#mn').onclick=menu;keepSearch('sr',x=>{q=x})}
+/* CAR */
+function carV(c){if(!c)return home();v={n:'car',id:c.id};
+const l=pq.toLowerCase(),ps=c.parts.filter(p=>(!l||p.name.toLowerCase().includes(l)||p.art.toLowerCase().includes(l))&&(!cat||p.cat===cat)&&(!st||p.st===st));
+const tot=c.parts.reduce((s,p)=>s+p.price*p.qty,0);
+let h='<header><button class="ib" id="bk">‹</button><div class="sp"></div><button class="ib" id="ed">✎</button></header>';
+h+=(c.photo?`<img class="round" src="${c.photo}">`:'<div class="round">🚗</div>')+`<div class="ctitle">${esc(c.name)}</div><div class="csub">${c.parts.length} ta detal${tot?' · jami '+money(tot):''}</div>`;
+if(c.parts.length>4)h+=`<input class="search" id="sr" placeholder="Detal yoki artikul…" value="${esc(pq)}">`;
+if(c.parts.length>3){const uc=CATS.filter(x=>c.parts.some(p=>p.cat===x));
+h+='<div class="fl">'+[['cat','',' Hammasi',cat===''],...uc.map(x=>['cat',x,x,cat===x]),...STS.map(x=>['st',x,x,st===x])].map(a=>`<button class="chip${a[3]&&(a[1]||a[0]==='cat')?' on':''}" data-k="${a[0]}" data-v="${a[1]}">${esc(a[2].trim())}</button>`).join('')+'</div>'}
+h+='<div class="list">'+(c.parts.length?'':'<div class="empty" style="padding:20px">Detal qo‘shish uchun <b>+</b> ni bosing</div>')+ps.map(p=>`<button class="row" data-p="${p.id}">${thumb(p)}<div><b>${esc(p.name)}</b><small>${[p.art,p.cat,p.price?money(p.price):''].filter(Boolean).map(esc).join(' · ')||esc(p.info)||'—'}</small></div>${badge(p)}</button>`).join('')+'</div><button class="fab" id="add">+</button>';
+app.innerHTML=h;window.scrollTo(0,0);
+$('#bk').onclick=()=>{pq=cat=st='';home()};$('#ed').onclick=()=>carSheet(c);$('#add').onclick=()=>partSheet(c);
+app.querySelectorAll('.row').forEach(b=>b.onclick=()=>partV(c,b.dataset.p));
+app.querySelectorAll('.fl .chip').forEach(b=>b.onclick=()=>{const k=b.dataset.k,x=b.dataset.v;if(k==='cat')cat=x;else st=st===x?'':x;carV(c)});
+keepSearch('sr',x=>{pq=x})}
+/* PART */
+function partV(c,pid,keep){const p=c&&c.parts.find(x=>x.id===pid);if(!p)return carV(c);if(!keep)gi=0;v={n:'part',id:c.id,pid};
+let h=`<header><button class="ib" id="bk">‹</button><h1 style="font-size:22px">${esc(p.name)}</h1><button class="ib" id="ed">✎</button></header>`;
+if(p.photos.length){h+=`<img class="pimg" src="${p.photos[gi]||p.photos[0]}">`;if(p.photos.length>1)h+='<div class="strip">'+p.photos.map((x,i)=>`<img data-i="${i}" class="${i===gi?'on':''}" src="${x}">`).join('')+'</div>'}
+const kv=[['Mashina',c.name],['Artikul',p.art],['Kategoriya',p.cat],['Holat',p.st],['Narx',p.price?money(p.price):''],['Miqdor',p.qty>1||p.price?p.qty+' dona':''],['Jami',p.price?money(p.price*p.qty):'']].filter(a=>a[1]);
+h+='<div class="sec">'+kv.map(a=>`<div class="kv"><span>${a[0]}</span><b>${esc(a[1])}</b></div>`).join('')+'</div>';
+if(p.info)h+=`<div class="sec"><div class="l">Ma’lumot</div><div class="v">${esc(p.info)}</div></div>`;
+if(p.note)h+=`<div class="sec"><div class="l">Izoh</div><div class="v">${esc(p.note)}</div></div>`;
+h+='<div class="sec"><div class="l">Qaysi modellarga tushadi</div>'+(p.fits.length?'<div class="tags">'+p.fits.map(f=>{const m=cars.find(x=>x.name===f&&x!==c);return `<button class="tag${m?' lk':''}" data-m="${m?m.id:''}">${esc(f)}</button>`}).join('')+'</div>':'<div class="v" style="color:var(--mu)">Kiritilmagan</div>')+'</div><div style="height:40px"></div>';
+app.innerHTML=h;window.scrollTo(0,0);
+$('#bk').onclick=()=>carV(c);$('#ed').onclick=()=>partSheet(c,p);
+app.querySelectorAll('.strip img').forEach(b=>b.onclick=()=>{gi=+b.dataset.i;partV(c,pid,1)});
+app.querySelectorAll('.tag.lk').forEach(b=>b.onclick=()=>{pq=cat=st='';carV(byId(b.dataset.m))})}
+/* SHEETS */
+function sheet(html){const bg=document.createElement('div');bg.className='sheet-bg';bg.innerHTML=`<div class="sheet">${html}</div>`;document.body.appendChild(bg);bg.onclick=e=>{if(e.target===bg)bg.remove()};return bg}
+function carSheet(c){let photo=c?c.photo:'';
+const bg=sheet(`<h3>${c?'Mashinani tahrirlash':'Yangi mashina'}</h3><label class="pick"><div id="pv"></div><span id="ps">📷 Rasm tanlash</span><input type="file" accept="image/*" id="pf" hidden></label><input class="in" id="nm" placeholder="Mashina nomi (masalan, Chevrolet Malibu)" value="${esc(c?c.name:'')}"><button class="btn" id="ok">Saqlash</button>${c?'<button class="btn d" id="dl">Mashinani o‘chirish</button>':''}<button class="btn g" id="cx">Bekor qilish</button>`);
+const pv=()=>{if(photo){bg.querySelector('#pv').innerHTML=`<img src="${photo}" style="width:100%;height:100%;object-fit:cover">`;bg.querySelector('#ps').style.display='none'}};pv();
+bg.querySelector('#pf').onchange=async e=>{if(e.target.files[0]){photo=await shrink(e.target.files[0],500);pv()}};
+bg.querySelector('#cx').onclick=()=>bg.remove();
+bg.querySelector('#ok').onclick=()=>{const n=bg.querySelector('#nm').value.trim();if(!n)return bg.querySelector('#nm').focus();
+if(c){const old=c.name;c.name=n;c.photo=photo;if(old!==n)cars.forEach(x=>{let ch=false;x.parts.forEach(p=>{const i=p.fits.indexOf(old);if(i>-1){p.fits[i]=n;ch=true}});if(ch)save(x)});save(c);bg.remove();carV(c)}
+else{const x={id:uid(),name:n,photo,parts:[],t:Date.now()};cars.unshift(x);save(x);bg.remove();carV(x)}};
+if(c)bg.querySelector('#dl').onclick=()=>confirmBox(`“${c.name}” va uning detallari o‘chirilsinmi?`,()=>{cars=cars.filter(x=>x!==c);del(c.id);bg.remove();home()})}
+const shared=p=>({name:p.name,photos:p.photos,art:p.art,cat:p.cat,st:p.st,price:p.price,qty:p.qty,info:p.info,note:p.note});
+function savePart(c,p,d,sync){
+if(p)Object.assign(p,d);else{p={id:uid(),g:uid(),t:Date.now(),...d};c.parts.unshift(p)}
+save(c);const names=[...new Set([c.name,...p.fits])];
+cars.forEach(o=>{if(o===c)return;const k=o.parts.find(x=>x.g===p.g),f=names.filter(n=>n!==o.name);
+if(k){Object.assign(k,shared(p),{fits:f});save(o)}
+else if(sync&&p.fits.includes(o.name)){o.parts.unshift({...shared(p),id:uid(),g:p.g,t:Date.now(),fits:f});save(o)}});return p}
+function partSheet(c,p){let photos=p?p.photos.slice():[],fits=p?p.fits.slice():[];
+const opt=(a,s)=>`<option value="">—</option>`+a.map(x=>`<option${x===s?' selected':''}>${x}</option>`).join('');
+const bg=sheet(`<h3>${p?'Detalni tahrirlash':'Yangi detal'}</h3><div class="pr" id="pr"></div><label class="pick" style="height:64px"><span>📷 Rasm qo‘shish (bir nechta mumkin)</span><input type="file" accept="image/*" multiple id="pf" hidden></label><input class="in" id="nm" placeholder="Detal nomi" value="${esc(p?p.name:'')}"><div class="two"><input class="in" id="ar" placeholder="Artikul" value="${esc(p?p.art:'')}"><select class="in" id="ct">${opt(CATS,p&&p.cat)}</select></div><div class="two"><select class="in" id="sx">${opt(STS,p&&p.st)}</select><input class="in" id="qt" type="number" inputmode="numeric" min="1" placeholder="Miqdor" value="${p&&p.qty>1?p.qty:''}"></div><input class="in" id="pc" type="number" inputmode="numeric" placeholder="Narx (so‘m)" value="${p&&p.price?p.price:''}"><textarea class="in" id="inf" placeholder="Ma’lumot (o‘lcham, ishlab chiqaruvchi…)">${esc(p?p.info:'')}</textarea><textarea class="in" id="nt" placeholder="Izoh">${esc(p?p.note:'')}</textarea><div class="lb">Qaysi modellarga tushadi</div><div class="chips" id="fc"></div><div class="add"><input class="in" id="fm" placeholder="Boshqa model yozish"><button id="fa">Qo‘shish</button></div><label class="ck"><input type="checkbox" id="sy" checked> Tanlangan mashinalarda ham paydo bo‘lsin</label><button class="btn" id="ok">Saqlash</button>${p?'<button class="btn d" id="dl">Detalni o‘chirish</button>':''}<button class="btn g" id="cx">Bekor qilish</button>`);
+const g=s=>bg.querySelector(s),pr=g('#pr'),fc=g('#fc');
+const showP=()=>{pr.innerHTML=photos.map((x,i)=>`<div><img src="${x}"><button data-i="${i}">✕</button></div>`).join('');pr.querySelectorAll('button').forEach(b=>b.onclick=()=>{photos.splice(+b.dataset.i,1);showP()})};showP();
+g('#pf').onchange=async e=>{for(const f of e.target.files)photos.push(await shrink(f,700));showP();e.target.value=''};
+const chips=()=>{const ns=cars.filter(x=>x!==c).map(x=>x.name);fits.forEach(f=>{if(!ns.includes(f))ns.push(f)});fc.innerHTML=ns.length?'':'<small class="msg">Modelni pastda yozing</small>';
+ns.forEach(n=>{const b=document.createElement('button');b.className='chip'+(fits.includes(n)?' on':'');b.textContent=n;b.onclick=()=>{const i=fits.indexOf(n);i>-1?fits.splice(i,1):fits.push(n);chips()};fc.appendChild(b)})};chips();
+const addFit=()=>{const i=g('#fm'),x=i.value.trim();if(x&&!fits.includes(x))fits.push(x);i.value='';chips()};
+g('#fa').onclick=addFit;g('#fm').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();addFit()}};
+g('#cx').onclick=()=>bg.remove();
+g('#ok').onclick=()=>{addFit();const n=g('#nm').value.trim();if(!n)return g('#nm').focus();
+const d={name:n,photos,art:g('#ar').value.trim(),cat:g('#ct').value,st:g('#sx').value,price:+g('#pc').value||0,qty:Math.max(1,+g('#qt').value||1),info:g('#inf').value.trim(),note:g('#nt').value.trim(),fits};
+const r=savePart(c,p,d,g('#sy').checked);bg.remove();p?partV(c,r.id,1):carV(c)};
+if(p)g('#dl').onclick=()=>confirmBox(`“${p.name}” shu mashinadan o‘chirilsinmi?`,()=>{c.parts=c.parts.filter(x=>x!==p);save(c);bg.remove();carV(c)})}
+function confirmBox(msg,yes){const bg=sheet(`<h3>${esc(msg)}</h3><button class="btn" id="y">Ha, o‘chirish</button><button class="btn g" id="n">Yo‘q</button>`);bg.style.zIndex=30;bg.querySelector('#n').onclick=()=>bg.remove();bg.querySelector('#y').onclick=()=>{bg.remove();yes()}}
+/* MENU / BACKUP */
+function menu(){const bg=sheet(`<h3>Menyu</h3><button class="btn" id="ex">⬇ Zaxira nusxa saqlash</button><label class="btn g" style="display:block;text-align:center">⬆ Zaxiradan tiklash<input type="file" accept=".json,application/json" id="im" hidden></label><button class="btn g" id="th">◐ Yorug‘ / qorong‘i rejim</button><div class="msg" id="ms">${cars.length} ta mashina, ${cars.reduce((s,c)=>s+c.parts.length,0)} ta detal saqlangan.</div><button class="btn g" id="cx">Yopish</button>`);
+const ms=t=>bg.querySelector('#ms').textContent=t;
+bg.querySelector('#cx').onclick=()=>bg.remove();
+bg.querySelector('#th').onclick=()=>{const r=document.documentElement,d=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);r.dataset.theme=d?'light':'dark'};
+bg.querySelector('#ex').onclick=async()=>{const nm='avto-zaxira-'+new Date().toISOString().slice(0,10)+'.json',bl=new Blob([JSON.stringify({v:3,cars})],{type:'application/json'});
+try{if(DL)await DL.save({filename:nm,data:bl});else{const f=new File([bl],nm,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f]});else{const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=nm;document.body.appendChild(a);a.click();a.remove()}}ms('Saqlandi.')}catch(e){ms('Saqlanmadi.')}};
+bg.querySelector('#im').onchange=e=>{const f=e.target.files[0];if(!f)return;const fr=new FileReader();fr.onload=()=>{try{const d=JSON.parse(fr.result);if(!Array.isArray(d.cars))throw 0;d.cars.forEach(x=>{norm(x);const i=cars.findIndex(y=>y.id===x.id);i>-1?cars[i]=x:cars.push(x);save(x)});cars.sort((a,b)=>b.t-a.t);bg.remove();home()}catch(x){ms('Fayl noto‘g‘ri.')}};fr.readAsText(f)}}
+open(()=>loadAll(home));
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+})();
+</script>
+</body>
+</html>
